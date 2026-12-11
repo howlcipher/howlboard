@@ -412,3 +412,31 @@ What moved:
 
 This did not start Factory, take a lock, write a queue, or trust
 `owner_direction`. `/api/projects` was left as a list on purpose.
+
+## Framework observations from the original roadmap
+
+These notes describe the original dogfood checkpoint.
+
+1. **Module support in the bytecode target.** The single largest constraint.
+   `backend/server.howl` is one 665-line file because `module`/`use`/`export`
+   are unsupported there. The browser tier does not have this problem — modules
+   work for the JavaScript backend, and the interface is split across
+   `app.howl` and `mission_view.howl` — which makes the gap on the bytecode
+   target, the tier the security story rests on, the more conspicuous.
+2. **Dict key enumeration (`map_keys`).** Frame now has it. Factory status
+   uses it to copy allowlisted blocker and text fields and drop the rest.
+   `/api/projects` is still a list of records; that public shape was not
+   changed in the factory dogfood.
+3. **One absence idiom.** `map_get` returns `""` for a missing key while
+   `store_get` returns a nil sentinel. Factory status uses `blank` for the
+   `""` / JSON-null case and leaves `is_nil` on store reads. Mission code
+   still has both checks inline.
+4. **Chained accessors.** `(map_get (map_get doc "commit") "sha")` works.
+   Factory tip lock uses it after an absence check. The rest of the program
+   still binds intermediate dicts with `let`.
+5. **`html_escape` / `attr_escape`.** The Factory panel uses them. Mission
+   rendering still uses the hand-rolled `esc`. HTML encoding is still not a
+   JavaScript encoder; handler bodies stay constant strings.
+6. **Date/time primitives.** Blocking the ledger timestamp work above.
+7. **A sort primitive.** Needed for any ordering not achievable by key sort or
+   insertion order.
