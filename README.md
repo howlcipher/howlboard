@@ -256,7 +256,7 @@ The short walkthrough is [docs/factory_demo.md](docs/factory_demo.md).
 - [Domain model](docs/domain_model.md) — every field mapped to its ecosystem source
 - [Dogfooding findings](docs/dogfooding.md) — what building this revealed about HowlFrame
 - [Limitations](docs/limitations.md) — what v0.1 does not do
-- [Roadmap](docs/roadmap.md)
+- Project planning is maintained in the Howl workspace under the root `.howlproject` marker.
 
 ## Ecosystem
 

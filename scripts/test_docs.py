@@ -102,7 +102,6 @@ def main():
 
     # 8. HOWL-007: docs must describe shipped informational depends_on, not the old gap.
     limitations = (ROOT / "docs" / "limitations.md").read_text()
-    roadmap = (ROOT / "docs" / "roadmap.md").read_text()
     domain = (ROOT / "docs" / "domain_model.md").read_text()
     mission_view = (ROOT / "frontend" / "mission_view.howl").read_text()
     check(
@@ -115,8 +114,8 @@ def main():
         "informational" in limitations.lower() and "depends_on" in limitations,
     )
     check(
-        "roadmap no longer claims depends_on is unrendered",
-        "neither populated nor" not in roadmap and "informational" in roadmap.lower(),
+        "domain model does not describe the previous unrendered dependency behavior",
+        "neither populated nor" not in domain,
     )
     check(
         "domain_model documents depends_on",
@@ -134,8 +133,8 @@ def main():
         "navigable" in limitations.lower() and "depends_on" in limitations,
     )
     check(
-        "roadmap describes navigable informational deps",
-        "navigable" in roadmap.lower() and "informational" in roadmap.lower(),
+        "domain model describes navigable informational deps",
+        "navigable" in domain.lower() and "informational" in domain.lower(),
     )
     check(
         "mission_view depends controls use data-mission-id + constant handler",
